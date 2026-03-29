@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OURMART — Modern Online Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo">OUR<span>MART</span></div>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+    <button class="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" onclick="toggleMobileMenu()">×</button>
+  <a href="#shop" onclick="toggleMobileMenu()">Shop</a>
+  <a href="#features" onclick="toggleMobileMenu()">Features</a>
+  <a href="#about" onclick="toggleMobileMenu()">About Us</a>
+  <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ New Arrivals Just Dropped</div>
+    <h1>Shop <em>Smarter</em>,<br>Live <span class="stroke">Better</span></h1>
+    <p class="hero-desc">Discover thousands of curated products across Beauty, Fragrances, Furniture, Groceries & more — filtered, sorted, and delivered to your doorstep.</p>
+    <div class="hero-cta">
+      <a href="#shop" class="btn-primary">Explore Store ↓</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">50<span>K+</span></div><div class="stat-label">Happy Customers</div></div>
+      <div class="stat-item"><div class="stat-num">194<span>+</span></div><div class="stat-label">Products Listed</div></div>
+      <div class="stat-item"><div class="stat-num">99<span>%</span></div><div class="stat-label">Satisfaction Rate</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="floating-card fc1">
+        <div class="fc-img"><img src="https://cdn.dummyjson.com/product-images/beauty/red-lipstick/1.webp" alt="Lipstick" loading="lazy"></div>
+        <div class="fc-name">Red Lipstick</div><div class="fc-price">$12.99</div>
+      </div>
+      <div class="floating-card fc2">
+        <div class="fc-img"><img src="https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp" alt="CK One" loading="lazy"></div>
+        <div class="fc-name">Calvin Klein CK One</div><div class="fc-price">$49.99</div>
+      </div>
+      <div class="floating-card fc3">
+        <div class="fc-img"><img src="https://cdn.dummyjson.com/product-images/groceries/kiwi/1.webp" alt="Kiwi" loading="lazy"></div>
+        <div class="fc-name">Fresh Kiwi</div><div class="fc-price">$2.49</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-strip"><div class="marquee-inner">
+  <div class="marquee-item"><span>⚡</span> Free Delivery on orders above $49</div>
+  <div class="marquee-item"><span>🔒</span> 100% Secure Payments</div>
+  <div class="marquee-item"><span>🔄</span> Easy 30-Day Returns</div>
+  <div class="marquee-item"><span>🌟</span> 50,000+ Happy Customers</div>
+  <div class="marquee-item"><span>🎁</span> Exclusive Member Deals Every Week</div>
+  <div class="marquee-item"><span>📦</span> Same-Day Dispatch Available</div>
+  <div class="marquee-item"><span>⚡</span> Free Delivery on orders above $49</div>
+  <div class="marquee-item"><span>🔒</span> 100% Secure Payments</div>
+  <div class="marquee-item"><span>🔄</span> Easy 30-Day Returns</div>
+  <div class="marquee-item"><span>🌟</span> 50,000+ Happy Customers</div>
+  <div class="marquee-item"><span>🎁</span> Exclusive Member Deals Every Week</div>
+  <div class="marquee-item"><span>📦</span> Same-Day Dispatch Available</div>
+</div></div>
+
+<section id="shop">
+  <div class="section-label">Browse Products</div>
+  <h2 class="section-title">Our Collection</h2>
+  <p class="section-desc">Discover our curated selection of top-quality products across every category — all with real images and genuine ratings.</p>
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <div class="search-input-wrap">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Search products, brands, categories..." oninput="applyFilters()">
+      </div>
+      <select class="filter-select" id="sortSelect" onchange="applyFilters()">
+        <option value="default">Sort: Default</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Rating: High to Low</option>
+        <option value="discount">Biggest Discount</option>
+      </select>
+      <select class="filter-select" id="ratingFilter" onchange="applyFilters()">
+        <option value="0">All Ratings</option>
+        <option value="3">3★ & Above</option>
+        <option value="4">4★ & Above</option>
+        <option value="4.5">4.5★ & Above</option>
+      </select>
+      <select class="filter-select" id="stockFilter" onchange="applyFilters()">
+        <option value="all">All Stock</option>
+        <option value="instock">In Stock Only</option>
+      </select>
+    </div>
+    <div class="filter-row">
+      <div class="price-range-wrap">
+        <label>Max Price:</label>
+        <input type="range" id="priceRange" min="0.5" max="2500" value="2500" step="0.5" oninput="updatePriceDisplay(); applyFilters()">
+        <span id="priceDisplay">$2,500</span>
+      </div>
+    </div>
+  </div>
+  <div class="cat-tabs" id="catTabs">
+    <button class="cat-tab active" data-cat="all" onclick="selectCat('all')">🛒 All</button>
+    <button class="cat-tab" data-cat="beauty" onclick="selectCat('beauty')">💄 Beauty</button>
+    <button class="cat-tab" data-cat="fragrances" onclick="selectCat('fragrances')">🌸 Fragrances</button>
+    <button class="cat-tab" data-cat="furniture" onclick="selectCat('furniture')">🛋️ Furniture</button>
+    <button class="cat-tab" data-cat="groceries" onclick="selectCat('groceries')">🛍️ Groceries</button>
+  </div>
+  <p class="result-count" id="resultCount"><strong>0</strong> products found</p>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section id="features">
+  <div class="section-label">Why Choose Us</div>
+  <h2 class="section-title">Built for You</h2>
+  <p class="section-desc">Everything you need for a seamless shopping experience — from browsing to delivery.</p>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon">🚀</div><div class="feature-title">Lightning Fast Delivery</div><div class="feature-desc">Get your orders in 24–48 hours. Same-day delivery available in major cities.</div></div>
+    <div class="feature-card"><div class="feature-icon">🔒</div><div class="feature-title">Secure Payments</div><div class="feature-desc">100% encrypted transactions. Pay via cards, net banking, or EMI — all secured by SSL.</div></div>
+    <div class="feature-card"><div class="feature-icon">🔄</div><div class="feature-title">Hassle-Free Returns</div><div class="feature-desc">Not happy? Return it within 30 days for a full refund. No questions asked.</div></div>
+    <div class="feature-card"><div class="feature-icon">🎯</div><div class="feature-title">Curated Quality</div><div class="feature-desc">Every product is vetted for quality. We partner only with trusted sellers and brands.</div></div>
+    <div class="feature-card"><div class="feature-icon">💬</div><div class="feature-title">24/7 Support</div><div class="feature-desc">Our support team is always ready — via chat, email, or phone, round the clock.</div></div>
+    <div class="feature-card"><div class="feature-icon">🎁</div><div class="feature-title">Exclusive Deals</div><div class="feature-desc">Members get weekly exclusive discounts, early access to sales, and special offers.</div></div>
+  </div>
+</section>
+
+<div class="newsletter-section">
+  <div class="section-label" style="justify-content:center;">Stay Updated</div>
+  <h2>Never Miss a Deal 🔥</h2>
+  <p>Join 50,000+ subscribers. Get weekly deals, new arrivals, and exclusive offers straight to your inbox.</p>
+  <div class="newsletter-form">
+    <input type="email" id="nlEmail" placeholder="your@email.com">
+    <button onclick="subscribeNewsletter()">Subscribe →</button>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-label">Who We Are</div>
+  <h2 class="section-title">About OurMart</h2>
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-img-main">🏪</div>
+      <div class="about-badge-float"><span class="big-num">5+</span> Years of Trust</div>
+    </div>
+    <div class="about-content">
+      <h2>Redefining Online Shopping for Everyone</h2>
+      <p>OurMart was founded with a simple mission: make quality products accessible to everyone. We started as a small store and have grown into a full-fledged online marketplace loved by over 50,000 customers.</p>
+      <p>We believe shopping should be joyful, transparent, and effortless. Every product on our platform is carefully selected, priced fairly, and backed by our quality guarantee.</p>
+      <div class="about-values">
+        <div class="value-item"><div class="value-emoji">🌱</div><div class="value-title">Sustainable</div><div class="value-desc">Eco-friendly packaging & carbon-neutral deliveries</div></div>
+        <div class="value-item"><div class="value-emoji">🤝</div><div class="value-title">Trustworthy</div><div class="value-desc">Verified sellers, authentic products guaranteed</div></div>
+        <div class="value-item"><div class="value-emoji">💡</div><div class="value-title">Innovative</div><div class="value-desc">AI-powered recommendations for your taste</div></div>
+        <div class="value-item"><div class="value-emoji">❤️</div><div class="value-title">Customer First</div><div class="value-desc">Your satisfaction is our #1 priority, always</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:80px">
+    <div class="section-label">The Team</div>
+    <h2 class="section-title" style="margin-bottom:0;">Meet the Builders</h2>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar">👨‍💼</div><div class="team-name">Arjun Sharma</div><div class="team-role">CEO & Co-founder</div></div>
+      <div class="team-card"><div class="team-avatar">👩‍💻</div><div class="team-name">Priya Nair</div><div class="team-role">CTO</div></div>
+      <div class="team-card"><div class="team-avatar">👨‍🎨</div><div class="team-name">Rahul Dev</div><div class="team-role">Head of Design</div></div>
+      <div class="team-card"><div class="team-avatar">👩‍📦</div><div class="team-name">Sneha Iyer</div><div class="team-role">Operations Lead</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2 class="section-title">Contact Us</h2>
+  <p class="section-desc">Have a question, feedback, or need support? We'd love to hear from you.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Let's Talk!</h3>
+      <p>Whether it's a product query, a delivery issue, or a partnership proposal — our team typically responds within 2 business hours.</p>
+      <div class="contact-items">
+        <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-item-label">Address</div><div class="contact-item-value">42 Market Road, Hyderabad, Telangana 500001, India</div></div></div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div><div class="contact-item-label">Phone</div><div class="contact-item-value">+91 98765 43210</div></div></div>
+        <div class="contact-item"><div class="contact-icon">📧</div><div><div class="contact-item-label">Email</div><div class="contact-item-value">hello@ourmart.in</div></div></div>
+        <div class="contact-item"><div class="contact-icon">⏰</div><div><div class="contact-item-label">Hours</div><div class="contact-item-value">Mon–Sat: 9:00 AM – 8:00 PM IST</div></div></div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <div id="contactForm">
+        <div class="form-grid">
+          <div class="form-group"><label>First Name *</label><input type="text" id="cfFirstName" placeholder="Arjun"></div>
+          <div class="form-group"><label>Last Name *</label><input type="text" id="cfLastName" placeholder="Sharma"></div>
+          <div class="form-group"><label>Email *</label><input type="email" id="cfEmail" placeholder="arjun@email.com"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" id="cfPhone" placeholder="+91 98765 43210"></div>
+          <div class="form-group full"><label>Subject *</label><select id="cfSubject"><option value="">Select a topic...</option><option>Order Issue</option><option>Return & Refund</option><option>Product Query</option><option>Partnership</option><option>Feedback</option><option>Other</option></select></div>
+          <div class="form-group full"><label>Message *</label><textarea id="cfMessage" rows="4" placeholder="Tell us how we can help you..."></textarea></div>
+        </div>
+        <button class="submit-btn" onclick="submitContact()">Send Message ✉️</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div style="font-size:48px;margin-bottom:16px;">🎉</div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:24px;margin-bottom:8px;">Message Sent!</h3>
+        <p style="color:var(--muted);">Thanks for reaching out. Our team will get back to you within 2 business hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">OUR<span>MART</span></div>
+      <p>Your one-stop destination for beauty, fragrances, furniture, and groceries. Quality. Value. Trust.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="https://x.com/">𝕏</a>
+        <a class="social-btn" href="https://www.instagram.com/accounts/login/?hl=en">📸</a>
+        <a class="social-btn" href="https://www.facebook.com/">f</a>
+        <a class="social-btn" href="https://www.youtube.com/">▶</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><ul class="footer-links"><li><a href="#shop">Beauty</a></li><li><a href="#shop">Fragrances</a></li><li><a href="#shop">Furniture</a></li><li><a href="#shop">Groceries</a></li><li><a href="#shop">New Arrivals</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul class="footer-links"><li><a href="#contact">Help Center</a></li><li><a href="#contact">Returns</a></li><li><a href="#contact">Order Tracking</a></li><li><a href="#contact">Shipping Policy</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="#about">About Us</a></li><li><a href="#about">Our Team</a></li><li><a href="#contact">Careers</a></li><li><a href="#contact">Press</a></li><li><a href="#contact">Partners</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 OurMart. All rights reserved.</p>
+    <p>Privacy Policy · Terms of Service · Cookie Policy</p>
+  </div>
+</footer>
+
+<div class="cart-notif" id="cartNotif">✅ Added to cart!</div>
+
+<div class="modal-overlay" id="productModal">
+  <div class="modal-box">
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-body">
+      <div class="modal-category" id="modalCat"></div>
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-rating"><span class="stars" id="modalStars"></span><span class="rating-count" id="modalRatingCount"></span></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div id="modalMeta" style="margin-bottom:16px;display:flex;gap:12px;flex-wrap:wrap;"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-actions">
+        <button class="modal-add-btn" id="modalAddBtn" onclick="addToCartFromModal()">🛒 Add to Cart</button>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>Your Cart 🛒</h3><button class="cart-close-btn" onclick="toggleCart()">×</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">$0</strong></div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
